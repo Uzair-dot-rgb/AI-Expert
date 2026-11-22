@@ -1,0 +1,33 @@
+from groq import generate_response
+
+def run_activity():
+    print("ZERO-SHOT, ONE-SHOT & FEW-SHOT LEARNING ACTIVITY")
+    category = input("Enter a category (e.g, animal, food, city): ").strip()
+    item = input(f"Enter a specific {category} to classify: ").strip()
+    if not category or not item:
+        print("Please fill in both fields to run the activity")
+        return
+    zero_shot = f"Is {item} a {category}? Answer yes or no."
+    print("\n--- ZERO_SHOT LEARNING ---")
+    print(f"Response: {generate_response(zero_shot, temperature = 0.3, max_tokens = 1024)}")
+    few_shot = f"""Example:
+Category: fruit
+Item: apple
+Answer: Yes, apple is a fruit.
+
+Now you try:
+Item: apple
+Answer: Yes, apple is a fruit.
+
+Now you try:
+Category: {category}
+Item: {item}
+Answer:"""
+    print("\n--- FEW-SHOT LEARNING ---")
+    print(f"Response: {generate_response(few_shot, temperature = 0.3, max_tokens = 1024)}")
+    creative_prompt = f"""Write a one-sentence story about the given word.
+
+Example 1: Word: moon
+Story: The moon lit up the night sky as little astronaut began an exciting space adventure.
+
+Word: {item}
