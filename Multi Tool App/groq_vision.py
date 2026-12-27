@@ -72,5 +72,17 @@ def explain_image(image_bytes, question, tutor = TUTOR, max_tokens = 700):
             temperature = 0.3, 
             messages = [
                 {"role":"system", "content":tutor},
-                                        ]
+                {"role":"user", "content":[
+                    {"type":"text", "text":question},
+                    {"type":"image_url", "image_url":{"url":"data:image/jpeg;base64," + photo}}
+                ]},
+            ],
         )
+        answer = r.choices[0].message.content
+        if answer and answer.strip():
+            return answer, None
+        return None, "No answer came back. Please try again."
+    except Exception as e:
+        if "429" in str(e):
+            return None, "⌛ The free model is busy (too many requests). Wait a minute and try again."
+        return None, f"Error while reading the photo: {type(e).__name__}:{str(e)[:200]}"
